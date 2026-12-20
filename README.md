@@ -2,7 +2,7 @@
 
 Public documentation, privacy policy and security policy for the Excel Export+ Jira app by Vudia. The app's source lives in a separate, private repository; this one holds only the user-facing docs.
 
-Planned address: https://excel.vudia.site/ (needs a CNAME record `excel` → `dbelokon-cpu.github.io` in Cloudflare, DNS only, then the `CNAME` file here).
+Address: https://excel.vudia.site/ (Cloudflare CNAME `excel` → `dbelokon-cpu.github.io`, DNS only, plus the `CNAME` file here).
 
 ## How the site is made
 
