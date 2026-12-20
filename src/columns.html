@@ -1,0 +1,43 @@
+<!--meta {"title": "Columns and cell formats", "desc": "Pick any Jira field as a column, custom fields included, and see how each kind of value lands in Excel."} -->
+<h2 id="choosing">Choosing columns</h2>
+<ul>
+  <li><strong>Add</strong>: type in the box under the columns to search every field on your site, custom fields included. Fields with the same name show their id, for example <em>Team (customfield_10021)</em>.</li>
+  <li><strong>Reorder</strong>: point at a column and use the <strong>‹ ›</strong> arrows.</li>
+  <li><strong>Remove</strong>: <strong>×</strong>.</li>
+  <li><strong>Reset columns</strong> brings back the default set: Key, Summary, Issue Type, Status, Priority, Assignee, Reporter, Created, Updated, Due date.</li>
+</ul>
+<p>Your columns are remembered in your browser, for this site, until you change them.</p>
+
+<h2 id="extra-columns">Columns made by the app</h2>
+<div class="tablewrap">
+  <table>
+    <tr><th>Column</th><th>What it holds</th></tr>
+    <tr><td>Key</td><td>The work item key, as a link to the work item.</td></tr>
+    <tr><td>Link</td><td>The full address of the work item, as a link.</td></tr>
+    <tr><td>Comments</td><td>Each comment as <em>Author (date): text</em>, separated by an empty line.</td></tr>
+    <tr><td>Comment count</td><td>How many comments the work item has.</td></tr>
+    <tr><td>Linked work items</td><td>One line per link, for example <em>blocks WEB-12</em>.</td></tr>
+    <tr><td>Subtasks</td><td>The subtasks' keys.</td></tr>
+    <tr><td>Attachments</td><td>The attached files' names.</td></tr>
+  </table>
+</div>
+
+<h2 id="cell-formats">Cell formats</h2>
+<div class="tablewrap">
+  <table>
+    <tr><th>Jira value</th><th>In Excel</th></tr>
+    <tr><td>Dates (Due date, date custom fields)</td><td>A real date, shown as <code>2026-12-20</code>, that sorts and filters as a date.</td></tr>
+    <tr><td>Date and time (Created, Updated, Resolved)</td><td>A real date and time in your browser's time zone, shown as <code>2026-12-20 14:05</code>.</td></tr>
+    <tr><td>Numbers, story points</td><td>Numbers you can add up.</td></tr>
+    <tr><td>Time spent, original and remaining estimate</td><td>Hours as a number; the column name ends in <em>(h)</em>.</td></tr>
+    <tr><td>People</td><td>The display name.</td></tr>
+    <tr><td>Lists, cascading lists</td><td>The option, or <em>Parent → Child</em>.</td></tr>
+    <tr><td>Several values (labels, components, multi-select)</td><td>One cell, separated by commas.</td></tr>
+    <tr><td>Rich text (description, paragraph fields)</td><td>Plain text with its line breaks and bullets; the cell wraps.</td></tr>
+    <tr><td>Parent</td><td>The parent's key.</td></tr>
+  </table>
+</div>
+<p>The first row is bold and frozen, with filter buttons, and each column is as wide as its content (up to a limit).</p>
+
+<h2 id="csv">CSV</h2>
+<p>The CSV file has the same columns and rows, with dates as <code>2026-12-20</code> text and links as plain keys. It starts with a byte-order mark, so Excel reads accented and non-Latin letters correctly. The Worklogs sheet is Excel only.</p>

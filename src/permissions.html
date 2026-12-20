@@ -1,0 +1,17 @@
+<!--meta {"title": "Permissions and access", "desc": "Who can use the app, the permissions it asks for, and what each one is for."} -->
+<h2 id="who">Who can use it</h2>
+<p>Everyone who can use Jira on your site. The app has no settings and no admin page. Each person exports only the work items and fields Jira lets them see.</p>
+
+<h2 id="scopes">Permissions the app asks for</h2>
+<div class="tablewrap">
+  <table>
+    <tr><th>Permission</th><th>What it is for</th></tr>
+    <tr><td><code>read:jira-work</code></td><td>Searching work items, reading their fields, comments and worklogs, and listing spaces, saved filters and fields for the pickers.</td></tr>
+    <tr><td><code>read:jira-user</code></td><td>Showing people's names in fields such as Assignee, Reporter and worklog authors.</td></tr>
+    <tr><td><code>read:sprint:jira-software</code></td><td>Reading a sprint's name, to title the export window and the file.</td></tr>
+  </table>
+</div>
+<p>All three are read-only. The app cannot change, create or delete anything in Jira.</p>
+
+<h2 id="as-you">Everything runs as you</h2>
+<p>Every request goes from your browser to Jira under your own session, with your own permissions. The app never acts as itself and has no server side.</p>

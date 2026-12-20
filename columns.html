@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Columns and cell formats · Excel Export+ documentation</title>
+<meta name="description" content="Pick any Jira field as a column, custom fields included, and see how each kind of value lands in Excel.">
+<link rel="canonical" href="https://excel.vudia.site/columns.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-144.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="index.html">
+      <div class="brand-mark"><img src="assets/icon.svg" width="30" height="30" alt="" aria-hidden="true"></div>
+      <div><div class="brand-name">EXCEL EXPORT+</div><div class="brand-sub">Documentation · by Vudia</div></div>
+    </a>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off">
+      <div class="search-results" id="results" hidden></div>
+    </div>
+    <details class="nav-wrap" open>
+      <summary>Menu</summary>
+      <nav class="toc" aria-label="Documentation">
+        <span class="toc-group-label">Start</span>
+        <a href="index.html">Overview</a>
+        <a href="quick-start.html">Quick start</a>
+        <span class="toc-group-label">Exporting</span>
+        <a href="export-page.html">The export page</a>
+        <a href="search-and-sprints.html">From search and sprints</a>
+        <a href="columns.html" aria-current="page">Columns and cell formats</a>
+        <a href="worklogs.html">Worklogs sheet</a>
+        <span class="toc-group-label">Reference</span>
+        <a href="limits.html">Limits and behaviour</a>
+        <a href="permissions.html">Permissions and access</a>
+        <span class="toc-group-label">Help</span>
+        <a href="faq.html">FAQ and support</a>
+        <a href="changelog.html">What&#x27;s new</a>
+        <span class="toc-group-label">Policies</span>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="security.html">Security policy</a>
+      </nav>
+    </details>
+    <div class="meta-card">
+      <div class="meta-row"><span class="meta-label">Platform</span><div class="meta-value">Atlassian Forge · Jira Cloud</div></div>
+      <div class="meta-row"><span class="meta-label">Support</span><div class="meta-value"><a href="https://vudia.atlassian.net/servicedesk/customer/portals">Support portal</a></div></div>
+    </div>
+  </aside>
+
+  <main id="content">
+    <div class="crumb"><a href="index.html">Docs</a> / Exporting</div>
+    <h1>Columns and cell formats</h1>
+    <p class="subtitle">Pick any Jira field as a column, custom fields included, and see how each kind of value lands in Excel.</p>
+    <h2 id="choosing">Choosing columns<a class="h-anchor" href="#choosing" aria-label="Link to this section">#</a></h2>
+    <ul>
+      <li><strong>Add</strong>: type in the box under the columns to search every field on your site, custom fields included. Fields with the same name show their id, for example <em>Team (customfield_10021)</em>.</li>
+      <li><strong>Reorder</strong>: point at a column and use the <strong>‹ ›</strong> arrows.</li>
+      <li><strong>Remove</strong>: <strong>×</strong>.</li>
+      <li><strong>Reset columns</strong> brings back the default set: Key, Summary, Issue Type, Status, Priority, Assignee, Reporter, Created, Updated, Due date.</li>
+    </ul>
+    <p>Your columns are remembered in your browser, for this site, until you change them.</p>
+
+    <h2 id="extra-columns">Columns made by the app<a class="h-anchor" href="#extra-columns" aria-label="Link to this section">#</a></h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Column</th><th>What it holds</th></tr>
+        <tr><td>Key</td><td>The work item key, as a link to the work item.</td></tr>
+        <tr><td>Link</td><td>The full address of the work item, as a link.</td></tr>
+        <tr><td>Comments</td><td>Each comment as <em>Author (date): text</em>, separated by an empty line.</td></tr>
+        <tr><td>Comment count</td><td>How many comments the work item has.</td></tr>
+        <tr><td>Linked work items</td><td>One line per link, for example <em>blocks WEB-12</em>.</td></tr>
+        <tr><td>Subtasks</td><td>The subtasks' keys.</td></tr>
+        <tr><td>Attachments</td><td>The attached files' names.</td></tr>
+      </table>
+    </div>
+
+    <h2 id="cell-formats">Cell formats<a class="h-anchor" href="#cell-formats" aria-label="Link to this section">#</a></h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Jira value</th><th>In Excel</th></tr>
+        <tr><td>Dates (Due date, date custom fields)</td><td>A real date, shown as <code>2026-12-20</code>, that sorts and filters as a date.</td></tr>
+        <tr><td>Date and time (Created, Updated, Resolved)</td><td>A real date and time in your browser's time zone, shown as <code>2026-12-20 14:05</code>.</td></tr>
+        <tr><td>Numbers, story points</td><td>Numbers you can add up.</td></tr>
+        <tr><td>Time spent, original and remaining estimate</td><td>Hours as a number; the column name ends in <em>(h)</em>.</td></tr>
+        <tr><td>People</td><td>The display name.</td></tr>
+        <tr><td>Lists, cascading lists</td><td>The option, or <em>Parent → Child</em>.</td></tr>
+        <tr><td>Several values (labels, components, multi-select)</td><td>One cell, separated by commas.</td></tr>
+        <tr><td>Rich text (description, paragraph fields)</td><td>Plain text with its line breaks and bullets; the cell wraps.</td></tr>
+        <tr><td>Parent</td><td>The parent's key.</td></tr>
+      </table>
+    </div>
+    <p>The first row is bold and frozen, with filter buttons, and each column is as wide as its content (up to a limit).</p>
+
+    <h2 id="csv">CSV<a class="h-anchor" href="#csv" aria-label="Link to this section">#</a></h2>
+    <p>The CSV file has the same columns and rows, with dates as <code>2026-12-20</code> text and links as plain keys. It starts with a byte-order mark, so Excel reads accented and non-Latin letters correctly. The Worklogs sheet is Excel only.</p>
+    <div class="pagenav"><a class="prev" href="search-and-sprints.html"><small>Previous</small>From search and sprints</a><a class="next" href="worklogs.html"><small>Next</small>Worklogs sheet</a></div>
+    <div class="colophon">Excel Export+ runs entirely on Atlassian's infrastructure. Questions or corrections: <a href="https://vudia.atlassian.net/servicedesk/customer/portals">Vudia support portal</a>.</div>
+  </main>
+
+  <nav class="toc-right" aria-label="On this page">
+    <p>On this page</p>
+    <a href="#choosing">Choosing columns</a>
+    <a href="#extra-columns">Columns made by the app</a>
+    <a href="#cell-formats">Cell formats</a>
+    <a href="#csv">CSV</a>
+  </nav>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

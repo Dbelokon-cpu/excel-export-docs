@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The export page · Excel Export+ documentation</title>
+<meta name="description" content="Export a space, a saved filter or a JQL search from the app&#x27;s own page in the Apps menu.">
+<link rel="canonical" href="https://excel.vudia.site/export-page.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-144.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="index.html">
+      <div class="brand-mark"><img src="assets/icon.svg" width="30" height="30" alt="" aria-hidden="true"></div>
+      <div><div class="brand-name">EXCEL EXPORT+</div><div class="brand-sub">Documentation · by Vudia</div></div>
+    </a>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off">
+      <div class="search-results" id="results" hidden></div>
+    </div>
+    <details class="nav-wrap" open>
+      <summary>Menu</summary>
+      <nav class="toc" aria-label="Documentation">
+        <span class="toc-group-label">Start</span>
+        <a href="index.html">Overview</a>
+        <a href="quick-start.html">Quick start</a>
+        <span class="toc-group-label">Exporting</span>
+        <a href="export-page.html" aria-current="page">The export page</a>
+        <a href="search-and-sprints.html">From search and sprints</a>
+        <a href="columns.html">Columns and cell formats</a>
+        <a href="worklogs.html">Worklogs sheet</a>
+        <span class="toc-group-label">Reference</span>
+        <a href="limits.html">Limits and behaviour</a>
+        <a href="permissions.html">Permissions and access</a>
+        <span class="toc-group-label">Help</span>
+        <a href="faq.html">FAQ and support</a>
+        <a href="changelog.html">What&#x27;s new</a>
+        <span class="toc-group-label">Policies</span>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="security.html">Security policy</a>
+      </nav>
+    </details>
+    <div class="meta-card">
+      <div class="meta-row"><span class="meta-label">Platform</span><div class="meta-value">Atlassian Forge · Jira Cloud</div></div>
+      <div class="meta-row"><span class="meta-label">Support</span><div class="meta-value"><a href="https://vudia.atlassian.net/servicedesk/customer/portals">Support portal</a></div></div>
+    </div>
+  </aside>
+
+  <main id="content">
+    <div class="crumb"><a href="index.html">Docs</a> / Exporting</div>
+    <h1>The export page</h1>
+    <p class="subtitle">Export a space, a saved filter or a JQL search from the app&#x27;s own page in the Apps menu.</p>
+    <p>Open <strong>Apps → Excel Export+</strong>. The page has three parts: what to export, the columns, and a preview.</p>
+
+    <h2 id="what-to-export">What to export<a class="h-anchor" href="#what-to-export" aria-label="Link to this section">#</a></h2>
+    <dl class="faq">
+      <dt>Space</dt>
+      <dd>Every work item of one space, newest first. Start typing to find the space.</dd>
+      <dt>Saved filter</dt>
+      <dd>The work items of a saved filter you can see, in the filter's own order. Start typing the filter's name.</dd>
+      <dt>JQL</dt>
+      <dd>Any JQL query, for example <code>project = WEB AND created &gt;= -30d ORDER BY created DESC</code>. Jira refuses a query that has only an <code>ORDER BY</code>, so add at least one condition.</dd>
+    </dl>
+    <p><strong>Only work items that are not done</strong> adds <code>statusCategory != Done</code> to any of the three.</p>
+
+    <h2 id="preview">Preview<a class="h-anchor" href="#preview" aria-label="Link to this section">#</a></h2>
+    <p>As soon as there is something to export, the page shows how many work items it finds and the first five rows with the chosen columns. If Jira rejects the query, its message appears here.</p>
+
+    <h2 id="download">Download<a class="h-anchor" href="#download" aria-label="Link to this section">#</a></h2>
+    <p><strong>Download Excel</strong> saves an <code>.xlsx</code> file; <strong>CSV</strong> saves the same rows as comma-separated text. While it runs, the page counts the work items loaded. A few thousand work items usually take a few seconds.</p>
+    <div class="pagenav"><a class="prev" href="quick-start.html"><small>Previous</small>Quick start</a><a class="next" href="search-and-sprints.html"><small>Next</small>From search and sprints</a></div>
+    <div class="colophon">Excel Export+ runs entirely on Atlassian's infrastructure. Questions or corrections: <a href="https://vudia.atlassian.net/servicedesk/customer/portals">Vudia support portal</a>.</div>
+  </main>
+
+  <nav class="toc-right" aria-label="On this page">
+    <p>On this page</p>
+    <a href="#what-to-export">What to export</a>
+    <a href="#preview">Preview</a>
+    <a href="#download">Download</a>
+  </nav>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

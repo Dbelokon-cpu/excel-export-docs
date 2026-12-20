@@ -1,0 +1,26 @@
+<!--meta {"title": "Worklogs sheet", "desc": "Add a second sheet with every time entry of the exported work items: author, date, hours and comment."} -->
+<p>Tick <strong>Add a Worklogs sheet</strong> under the columns. The Excel file then has two sheets: <em>Work items</em>, as usual, and <em>Worklogs</em>, with one row for every time entry logged on those work items.</p>
+
+<h2 id="columns">Its columns</h2>
+<div class="tablewrap">
+  <table>
+    <tr><th>Column</th><th>What it holds</th></tr>
+    <tr><td>Key</td><td>The work item, as a link.</td></tr>
+    <tr><td>Summary</td><td>The work item's summary.</td></tr>
+    <tr><td>Author</td><td>Who logged the time.</td></tr>
+    <tr><td>Started</td><td>When the work started, as a date and time.</td></tr>
+    <tr><td>Hours</td><td>The time logged, in hours (1.5 = an hour and a half).</td></tr>
+    <tr><td>Comment</td><td>The worklog's comment, as plain text.</td></tr>
+  </table>
+</div>
+<p>Rows are grouped by work item, oldest entry first.</p>
+
+<h2 id="ideas">What to do with it</h2>
+<ul>
+  <li>Insert a pivot table on the sheet to see hours per person, per week or per work item.</li>
+  <li>Filter <em>Started</em> to one month for a timesheet.</li>
+  <li>Export a sprint with worklogs to compare estimates with the time actually spent.</li>
+</ul>
+
+<h2 id="all-entries">Every entry, not just the first 20</h2>
+<p>Jira's search returns at most 20 worklogs per work item. For work items with more, the app reads the rest separately, so the sheet is complete. With many such work items this takes a little longer; the page shows the progress.</p>

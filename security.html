@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security policy · Excel Export+ documentation</title>
+<meta name="description" content="How the app is built, what it can access, and how we handle a security report. Written for the technical reviewer.">
+<link rel="canonical" href="https://excel.vudia.site/security.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HLG2699H0J');
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-144.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="index.html">
+      <div class="brand-mark"><img src="assets/icon.svg" width="30" height="30" alt="" aria-hidden="true"></div>
+      <div><div class="brand-name">EXCEL EXPORT+</div><div class="brand-sub">Documentation · by Vudia</div></div>
+    </a>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off">
+      <div class="search-results" id="results" hidden></div>
+    </div>
+    <details class="nav-wrap" open>
+      <summary>Menu</summary>
+      <nav class="toc" aria-label="Documentation">
+        <span class="toc-group-label">Start</span>
+        <a href="index.html">Overview</a>
+        <a href="quick-start.html">Quick start</a>
+        <span class="toc-group-label">Exporting</span>
+        <a href="export-page.html">The export page</a>
+        <a href="search-and-sprints.html">From search and sprints</a>
+        <a href="columns.html">Columns and cell formats</a>
+        <a href="worklogs.html">Worklogs sheet</a>
+        <span class="toc-group-label">Reference</span>
+        <a href="limits.html">Limits and behaviour</a>
+        <a href="permissions.html">Permissions and access</a>
+        <span class="toc-group-label">Help</span>
+        <a href="faq.html">FAQ and support</a>
+        <a href="changelog.html">What&#x27;s new</a>
+        <span class="toc-group-label">Policies</span>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="security.html" aria-current="page">Security policy</a>
+      </nav>
+    </details>
+    <div class="meta-card">
+      <div class="meta-row"><span class="meta-label">Platform</span><div class="meta-value">Atlassian Forge · Jira Cloud</div></div>
+      <div class="meta-row"><span class="meta-label">Support</span><div class="meta-value"><a href="https://vudia.atlassian.net/servicedesk/customer/portals">Support portal</a></div></div>
+    </div>
+  </aside>
+
+  <main id="content">
+    <div class="crumb"><a href="index.html">Docs</a> / Policies</div>
+    <h1>Security policy</h1>
+    <p class="subtitle">How the app is built, what it can access, and how we handle a security report. Written for the technical reviewer.</p>
+    <section id="architecture">
+      <h2 id="architecture-and-hosting">Architecture and hosting<a class="h-anchor" href="#architecture-and-hosting" aria-label="Link to this section">#</a></h2>
+      <p>Excel Export+ is an Atlassian Forge app made only of static pages (Custom UI) hosted by Atlassian. It has no Forge functions, no storage, no servers, databases or infrastructure of its own, and its manifest declares no permission to reach anything other than Atlassian's own APIs.</p>
+      <p>TLS, encryption at rest, DDoS protection, physical security and patching of the platform are Atlassian's responsibility, covered by Atlassian's SOC 2 Type II and ISO 27001 certifications.</p>
+    </section>
+
+    <section id="data">
+      <h2 id="data-we-handle">Data we handle<a class="h-anchor" href="#data-we-handle" aria-label="Link to this section">#</a></h2>
+      <p>None on our side. Work items are read into the browser of the person exporting and turned into a file there. Full detail is in the <a href="privacy.html">privacy policy</a>.</p>
+    </section>
+
+    <section id="auth">
+      <h2 id="authentication-and-access-control">Authentication and access control<a class="h-anchor" href="#authentication-and-access-control" aria-label="Link to this section">#</a></h2>
+      <p>There is no separate login. Every request runs as the signed-in Jira user, through Forge's <code>requestJira</code> bridge, with that person's own permissions. The app never acts as itself. We never collect, send or store Atlassian passwords or API tokens.</p>
+      <p>The app asks for three read-only permissions; the list and the reason for each is on <a href="permissions.html">Permissions and access</a>.</p>
+    </section>
+
+    <section id="files">
+      <h2 id="file-generation">File generation<a class="h-anchor" href="#file-generation" aria-label="Link to this section">#</a></h2>
+      <ul>
+        <li>Spreadsheets are written by the app's own code, with no third-party spreadsheet library, so there is no parser of untrusted files and no macro support.</li>
+        <li>Cell text is escaped for XML, and characters XML does not allow are removed.</li>
+        <li>Values are written as text, numbers or dates. The only formula is the HYPERLINK in the Key and Link columns, built from your site's address and the work item key.</li>
+      </ul>
+    </section>
+
+    <section id="practices">
+      <h2 id="internal-security-practices">Internal security practices<a class="h-anchor" href="#internal-security-practices" aria-label="Link to this section">#</a></h2>
+      <ul>
+        <li>Multi-factor authentication is on for the Atlassian developer account that publishes the app.</li>
+        <li>Source code is kept in a private repository.</li>
+        <li>Credentials are kept in a password manager and not shared or reused across services.</li>
+        <li>Every release passes automated tests and the Forge linter before it ships.</li>
+      </ul>
+    </section>
+
+    <section id="vulnerabilities">
+      <h2 id="vulnerability-management">Vulnerability management<a class="h-anchor" href="#vulnerability-management" aria-label="Link to this section">#</a></h2>
+      <p>Development follows OWASP Top 10 guidance. Reports are handled directly, see the contacts below, within the Marketplace's timelines: 10 days for Critical and 28 days for High severity.</p>
+    </section>
+
+    <section id="incident">
+      <h2 id="incident-response">Incident response<a class="h-anchor" href="#incident-response" aria-label="Link to this section">#</a></h2>
+      <ol class="steps">
+        <li>Investigate the report and confirm what is affected.</li>
+        <li>Notify Atlassian within 24 hours through a priority support ticket if the platform is involved.</li>
+        <li>Contain the issue and ship a fix.</li>
+        <li>Notify affected customers directly if any of their data was involved.</li>
+        <li>Review what happened and record what changes as a result.</li>
+      </ol>
+      <div class="tablewrap">
+        <table>
+          <tr><th>Purpose</th><th>Contact</th></tr>
+          <tr><td>Security report</td><td><a href="mailto:security@vudia.site">security@vudia.site</a></td></tr>
+          <tr><td>General support</td><td><a href="https://vudia.atlassian.net/servicedesk/customer/portals">Vudia support portal</a></td></tr>
+          <tr><td>Privacy questions</td><td>See the <a href="privacy.html">privacy policy</a></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="continuity">
+      <h2 id="business-continuity">Business continuity<a class="h-anchor" href="#business-continuity" aria-label="Link to this section">#</a></h2>
+      <p>The app has no infrastructure of its own, so its availability follows Atlassian Forge's own uptime. There is no separate server, database or backup to fail.</p>
+    </section>
+
+    <section id="third-party">
+      <h2 id="third-party-risk">Third-party risk<a class="h-anchor" href="#third-party-risk" aria-label="Link to this section">#</a></h2>
+      <p>Atlassian is the only third party involved. The app uses no analytics, no subprocessors and no external APIs.</p>
+    </section>
+
+    <section id="compliance">
+      <h2 id="compliance-2">Compliance<a class="h-anchor" href="#compliance-2" aria-label="Link to this section">#</a></h2>
+      <p>We hold no independent security certifications at this time. The app relies on the controls of Atlassian's certified platform and is built to meet the Atlassian Marketplace's security requirements for cloud apps.</p>
+    </section>
+
+    <section id="review">
+      <h2 id="policy-review">Policy review<a class="h-anchor" href="#policy-review" aria-label="Link to this section">#</a></h2>
+      <p>This policy is reviewed at least once a year, and sooner if the app's design or data handling changes.</p>
+    </section>
+    <div class="pagenav"><a class="prev" href="privacy.html"><small>Previous</small>Privacy policy</a></div>
+    <div class="colophon">Excel Export+ runs entirely on Atlassian's infrastructure. Questions or corrections: <a href="https://vudia.atlassian.net/servicedesk/customer/portals">Vudia support portal</a>.</div>
+  </main>
+
+  <nav class="toc-right" aria-label="On this page">
+    <p>On this page</p>
+    <a href="#architecture-and-hosting">Architecture and hosting</a>
+    <a href="#data-we-handle">Data we handle</a>
+    <a href="#authentication-and-access-control">Authentication and access control</a>
+    <a href="#file-generation">File generation</a>
+    <a href="#internal-security-practices">Internal security practices</a>
+    <a href="#vulnerability-management">Vulnerability management</a>
+    <a href="#incident-response">Incident response</a>
+    <a href="#business-continuity">Business continuity</a>
+    <a href="#third-party-risk">Third-party risk</a>
+    <a href="#compliance-2">Compliance</a>
+    <a href="#policy-review">Policy review</a>
+  </nav>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

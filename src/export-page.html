@@ -1,0 +1,19 @@
+<!--meta {"title": "The export page", "desc": "Export a space, a saved filter or a JQL search from the app's own page in the Apps menu."} -->
+<p>Open <strong>Apps → Excel Export+</strong>. The page has three parts: what to export, the columns, and a preview.</p>
+
+<h2 id="what-to-export">What to export</h2>
+<dl class="faq">
+  <dt>Space</dt>
+  <dd>Every work item of one space, newest first. Start typing to find the space.</dd>
+  <dt>Saved filter</dt>
+  <dd>The work items of a saved filter you can see, in the filter's own order. Start typing the filter's name.</dd>
+  <dt>JQL</dt>
+  <dd>Any JQL query, for example <code>project = WEB AND created &gt;= -30d ORDER BY created DESC</code>. Jira refuses a query that has only an <code>ORDER BY</code>, so add at least one condition.</dd>
+</dl>
+<p><strong>Only work items that are not done</strong> adds <code>statusCategory != Done</code> to any of the three.</p>
+
+<h2 id="preview">Preview</h2>
+<p>As soon as there is something to export, the page shows how many work items it finds and the first five rows with the chosen columns. If Jira rejects the query, its message appears here.</p>
+
+<h2 id="download">Download</h2>
+<p><strong>Download Excel</strong> saves an <code>.xlsx</code> file; <strong>CSV</strong> saves the same rows as comma-separated text. While it runs, the page counts the work items loaded. A few thousand work items usually take a few seconds.</p>

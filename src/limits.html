@@ -1,0 +1,35 @@
+<!--meta {"title": "Limits and behaviour", "desc": "How many work items a file holds, what Jira's search allows, and how long values and time zones are handled."} -->
+<section id="file-size">
+  <h2>Up to 20,000 work items per file</h2>
+  <p>A file holds at most 20,000 work items. If a search finds more, the file stops there and the page says so: narrow the search (by space, date or status) and export the rest separately. Files are compressed, so 1,000 work items with ten columns take well under 100 KB.</p>
+</section>
+
+<section id="jql">
+  <h2>Queries need a condition</h2>
+  <p>Jira refuses a search with only an <code>ORDER BY</code>, such as <code>ORDER BY created DESC</code>. Add any condition, for example <code>created &gt;= -365d</code>. The Space and Saved filter choices always have one.</p>
+</section>
+
+<section id="visibility">
+  <h2>You export what you can see</h2>
+  <p>The app reads Jira as you. Work items, fields and comments you have no permission to see are not in the file, and two people exporting the same filter may get different rows.</p>
+</section>
+
+<section id="long-text">
+  <h2>Very long text is shortened</h2>
+  <p>Excel holds at most 32,767 characters in a cell. Longer text, such as a huge description or many comments, is cut at that length.</p>
+</section>
+
+<section id="time-zone">
+  <h2>Times are in your browser's time zone</h2>
+  <p>Created, Updated and worklog times are written in the time zone of the computer that exports them. Dates without a time, such as Due date, are written as they are.</p>
+</section>
+
+<section id="rich-content">
+  <h2>Rich content becomes text</h2>
+  <p>Formatting, tables, images and mentions in rich text become plain text. Attachments are listed by name; the files themselves are not included.</p>
+</section>
+
+<section id="speed">
+  <h2>Speed</h2>
+  <p>Work items are loaded in pages of up to 5,000. A few thousand work items usually take a few seconds; the Comments column and the Worklogs sheet make larger exports slower.</p>
+</section>

@@ -1,0 +1,32 @@
+# Excel Export+ for Jira by Vudia
+
+> Free Jira app that downloads any space, saved filter, search or sprint as a formatted Excel file: any fields including custom ones, clickable keys, real dates, filters and an optional Worklogs sheet.
+
+Excel Export+ for Jira by Vudia is a Jira Cloud app by Vudia, built on Atlassian Forge.
+Support: https://vudia.atlassian.net/servicedesk/customer/portals
+
+## Start
+
+- [Quick start](https://excel.vudia.site/quick-start.html): Install the app and download your first Excel file in under a minute.
+
+## Exporting
+
+- [The export page](https://excel.vudia.site/export-page.html): Export a space, a saved filter or a JQL search from the app's own page in the Apps menu.
+- [From search and sprints](https://excel.vudia.site/search-and-sprints.html): Export the current issue search, only the ticked work items, or a sprint, without leaving the page you are on.
+- [Columns and cell formats](https://excel.vudia.site/columns.html): Pick any Jira field as a column, custom fields included, and see how each kind of value lands in Excel.
+- [Worklogs sheet](https://excel.vudia.site/worklogs.html): Add a second sheet with every time entry of the exported work items: author, date, hours and comment.
+
+## Reference
+
+- [Limits and behaviour](https://excel.vudia.site/limits.html): How many work items a file holds, what Jira's search allows, and how long values and time zones are handled.
+- [Permissions and access](https://excel.vudia.site/permissions.html): Who can use the app, the permissions it asks for, and what each one is for.
+
+## Help
+
+- [FAQ and support](https://excel.vudia.site/faq.html): Answers to common questions, and how to reach us.
+- [What's new](https://excel.vudia.site/changelog.html): Changes to Excel Export+, newest first.
+
+## Policies
+
+- [Privacy policy](https://excel.vudia.site/privacy.html): What Excel Export+ reads from Jira, what it stores (nothing), and where your files go.
+- [Security policy](https://excel.vudia.site/security.html): How the app is built, what it can access, and how we handle a security report. Written for the technical reviewer.
