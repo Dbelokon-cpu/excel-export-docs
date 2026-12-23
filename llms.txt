@@ -1,8 +1,8 @@
-# Excel Export+ for Jira by Vudia
+# Excel Export+
 
 > Free Jira app that downloads any space, saved filter, search or sprint as a formatted Excel file: any fields including custom ones, clickable keys, real dates, filters and an optional Worklogs sheet.
 
-Excel Export+ for Jira by Vudia is a Jira Cloud app by Vudia, built on Atlassian Forge.
+Excel Export+ is a Jira Cloud app by Vudia, built on Atlassian Forge.
 Support: https://vudia.atlassian.net/servicedesk/customer/portals
 
 ## Start
